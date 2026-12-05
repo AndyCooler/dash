@@ -1,0 +1,15 @@
+# Lokale Pfade & Build-Ausgaben (NIE committen!)
+local.properties
+build/
+*/build/
+.gradle/
+
+# Android Studio & IntelliJ lokale Dateien
+.idea/
+*.iml
+*.ipr
+*.iws
+
+# Betriebssystem-Dateien
+.DS_Store
+Thumbs.db
