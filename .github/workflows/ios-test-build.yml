@@ -1,0 +1,32 @@
+name: iOS Test Build
+
+on:
+  workflow_dispatch: # Startet manuell per Klick auf GitHub
+
+jobs:
+  build-ios:
+    runs-on: macos-15 # Stellt automatisch macOS + Xcode bereit
+    steps:
+      - name: Code herunterladen
+        uses: actions/checkout@v4
+
+      - name: Java 17 einrichten
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Gradle-Cache aktivieren
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Unsignierten iOS-Build kompilieren
+        run: |
+          chmod +x ./gradlew
+          ./gradlew ios:createIPA -Probovm.iosSkipSigning=true
+
+      - name: Erzeugtes iOS-Archiv hochladen
+        uses: actions/upload-artifact@v4
+        with:
+          name: ios-test-build
+          path: ios/build/robovm/
+
