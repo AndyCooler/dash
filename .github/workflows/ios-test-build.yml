@@ -28,5 +28,9 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: ios-test-build
-          path: ios/build/robovm/
+          path: |
+            ios/build/robovm/**/*.ipa
+            ios/build/robovm.tmp/**/*.app
+            ios/build/**/*.ipa
+          if-no-files-found: warn
 
