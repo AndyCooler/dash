@@ -34,6 +34,8 @@ public class Main extends ApplicationAdapter { // <-- Ggf. an deinen Klassenname
     private int jumpsRemaining = MAX_JUMPS;
     private boolean isGameOver = false;
 
+    private int score = 0;
+
     // NEU: Dash-Orb Zustand
     private boolean isDashing = false;
     private float dashTargetX = 0f; // X-Position des nächsten Tors, an dem der Dash endet
@@ -249,6 +251,10 @@ public class Main extends ApplicationAdapter { // <-- Ggf. an deinen Klassenname
                 gateBlocks.removeIndex(i);
             }
         }
+
+        if (ship.x >= dashTargetX) {
+            score = score + 1;
+        }
     }
 
     private void scrollLoopBlocks(Array<Rectangle> blocks, float delta) {
@@ -303,4 +309,5 @@ public class Main extends ApplicationAdapter { // <-- Ggf. an deinen Klassenname
     public void dispose() {
         shapeRenderer.dispose();
     }
+
 }
