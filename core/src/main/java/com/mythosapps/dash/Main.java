@@ -4,6 +4,8 @@ import com.badlogic.gdx.ApplicationAdapter;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input;
 import com.badlogic.gdx.graphics.Color;
+import com.badlogic.gdx.graphics.g2d.BitmapFont;
+import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 import com.badlogic.gdx.math.Circle;
 import com.badlogic.gdx.math.Intersector;
@@ -18,6 +20,9 @@ public class Main extends ApplicationAdapter { // <-- Ggf. an deinen Klassenname
 
     private static final int MAX_JUMPS = 4;
     private ShapeRenderer shapeRenderer;
+    private SpriteBatch batch;
+    private BitmapFont font;
+    private final Color scoreColor = Color.valueOf("6464FF");
     private FitViewport viewport;
     private Vector3 touchPos;
 
@@ -67,6 +72,9 @@ public class Main extends ApplicationAdapter { // <-- Ggf. an deinen Klassenname
     @Override
     public void create() {
         shapeRenderer = new ShapeRenderer();
+        batch = new SpriteBatch();
+        font = new BitmapFont();
+        font.getData().setScale(1.5f);
         viewport = new FitViewport(WORLD_WIDTH, WORLD_HEIGHT);
         touchPos = new Vector3();
 
@@ -84,6 +92,7 @@ public class Main extends ApplicationAdapter { // <-- Ggf. an deinen Klassenname
         shipVelY = 0f;
         isGrounded = false;
         jumpsRemaining = MAX_JUMPS;
+        score = 0;
 
         ship = new Rectangle(110, WORLD_HEIGHT / 2f - 18, 44, 32);
 
@@ -298,6 +307,13 @@ public class Main extends ApplicationAdapter { // <-- Ggf. an deinen Klassenname
         shapeRenderer.rect(ship.x, ship.y, ship.width, ship.height);
 
         shapeRenderer.end();
+
+        // Score zeichnen (oben links)
+        batch.setProjectionMatrix(viewport.getCamera().combined);
+        batch.begin();
+        font.setColor(scoreColor);
+        font.draw(batch, "Score: " + score, 20, WORLD_HEIGHT - 15);
+        batch.end();
     }
 
     @Override
@@ -308,6 +324,7 @@ public class Main extends ApplicationAdapter { // <-- Ggf. an deinen Klassenname
     @Override
     public void dispose() {
         shapeRenderer.dispose();
+        batch.dispose();
+        font.dispose();
     }
-
 }
